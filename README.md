@@ -94,11 +94,12 @@ Use explicit statuses: `proposed`, `modeled`, `simulated`, `fabricated`, `measur
 
 A QR code is a locator, not proof of authorship, ownership, correctness, or authenticity. A digest detects change relative to a trusted expected digest; a signature binds a manifest to a signing key but does not prove scientific truth.
 
-## Existing DOI preservation
+## Research publications and DOI preservation
 
-Existing DOI: https://doi.org/10.5281/zenodo.25182194
+- **Architectural Review and Reproducibility Assessment of the Rakshas-OSS Research Program** — Aditya Muralidhar (2026), v1.0. [Zenodo record](https://zenodo.org/records/25461150?utm_source=chatgpt.com) · [DOI: 10.5281/zenodo.25461150](https://doi.org/10.5281/zenodo.25461150). CC BY 4.0; author-prepared report, not peer reviewed.
+- **Original research publication:** [DOI: 10.5281/zenodo.25182194](https://doi.org/10.5281/zenodo.25182194).
 
-Treat this identifier as immutable. Do not silently replace its title, creators, files, or scholarly scope with a distinct hardware-architecture manuscript. Inspect the Zenodo record first; if the new manuscript is a distinct scholarly output, create a separate record and connect records using accurate DataCite related-identifier relationships. Never claim a DOI has been updated until Zenodo confirms the deposit and metadata.
+The architectural review is a separate published companion report, linked in Zenodo as a supplement to the original DOI. It covers YuKKi-OS, Overhauled and Stovecoil and provides ecosystem context for Kovert; it is not a publication or validation of Kovert's proposed photonic or other hardware topologies. Preserve the original DOI, its scholarly scope, and its files independently of any future Kovert-specific manuscript.
 
 ## Attribution and third-party materials
 
@@ -140,7 +141,7 @@ Kovert's original blueprint and code are licensed under **GNU GPL-3.0-or-later**
 
 ## Publication disclaimer
 
-This repository is a research and architecture blueprint. It does not assert that the proposed hardware architecture has been implemented, fabricated, experimentally validated, peer reviewed, or deposited under the supplied DOI.
+This repository is a research and architecture blueprint. It does not assert that the proposed hardware architecture has been implemented, fabricated, experimentally validated, peer reviewed, or itself deposited under either linked DOI.
 
 ## Optical flip-flop and memory topology evolution
 
