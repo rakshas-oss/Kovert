@@ -1,151 +1,128 @@
-# Rakshas-OSS Provenance & QR Aggregation Blueprint
+# Kovert — hardware topology, provenance, and QR discovery
 
-Status: **Draft blueprint — not yet deposited, DOI-updated, or published**
+Status: **research and architecture blueprint**. Physical implementations, hardware integrations, and experimental results must be supported by evidence records; repository documentation alone does not establish them.
 
 ## Purpose
 
-Establish a versioned provenance layer across the Rakshas-OSS ecosystem:
-YuKKi-OS, Overhauled, Stovecoil, Chaos Engine, associated crawler/runtime work,
-research outputs, hardware references, and supporting datasets/benchmarks.
+Kovert defines a versioned provenance layer for heterogeneous hardware research and the Rakshas-OSS ecosystem. Its central design principle is to **unify description and evidence without flattening different physical domains into one model**.
 
-The system separates:
-1. identity (what resource is this?),
-2. attribution (who contributed what?),
-3. provenance (what sources, dependencies, evidence, and versions support it?),
-4. integrity (has this manifest changed?),
-5. discovery (how a QR code resolves to the canonical record).
+The hardware scope includes:
+- **Microcircuits:** integrated circuits, microsystems, mixed-signal systems, chiplets, packaging, and heterogeneous integration.
+- **Nanocircuits:** nanoscale electronic, molecular, tunnel-junction, quantum-confined, and hybrid devices.
+- **Atomtronics:** controlled neutral-atom matter-wave circuits, reservoirs, guides, rings, junctions, and interferometric systems.
 
-A QR code is a locator, **not** proof of authorship, ownership, correctness, or authenticity.
+The research motivation is that these fields face different physical limits but a shared systems problem: topology, models, interfaces, operating conditions, revisions, measurements, and claims are difficult to preserve and audit across tools and teams.
+
+## Start here
+
+- [Research motivation and falsifiable hypotheses](docs/RESEARCH_MOTIVATION.md)
+- [Hardware topology taxonomy](docs/HARDWARE_TOPOLOGY.md)
+- [Reference architecture and trust boundaries](docs/REFERENCE_ARCHITECTURE.md)
+- [Structural topology diagrams](docs/diagrams/DOMAIN_TOPOLOGIES.md)
+- [Draft typed topology schema](schemas/topology.schema.json)
+- [QR routing and aggregation](docs/QR_AGGREGATION.md)
+- [Attribution policy](docs/ATTRIBUTION.md)
+
+## Architectural thesis
+
+Kovert is a **typed topology and provenance contract**, not a physics simulator, EDA replacement, laboratory controller, or universal hardware runtime.
+
+Its shared envelope records:
+1. identity and revision;
+2. domain-specific physical topology and typed coupling;
+3. operating conditions and model assumptions;
+4. source artifacts, conversion history, and dependencies;
+5. evidence, calibration, uncertainty, and review state;
+6. integrity metadata and stable discovery routes.
+
+Domain-specific schemas preserve the difference between electrical, nanoscale transport, and matter-wave systems. Cross-domain edges require an explicit physical interface or transduction mechanism.
+
+## Structural overview
+
+```mermaid
+flowchart TB
+  subgraph D["Physical domains"]
+    M["Microcircuits"]
+    N["Nanocircuits"]
+    A["Atomtronics"]
+  end
+  subgraph K["Kovert"]
+    G["Typed topology graph"]
+    S["Domain schemas + validation"]
+    P["Provenance + evidence ledger"]
+    I["Digest + signature"]
+    Q["Resolver + QR"]
+  end
+  M --> G
+  N --> G
+  A --> G
+  G <--> S
+  G --> P
+  P --> I --> Q
+```
+
+See the domain diagrams for package-level microcircuit structure, molecular-junction structure, atomtronic ring topology, and the evidence flow.
+
+## Ecosystem boundaries
+
+- **Kovert:** schemas, topology records, provenance, evidence references, integrity, and resolver contract.
+- **Stovecoil:** potential implementation point for bounded discovery, telemetry ingestion, and review-gated registry promotion.
+- **YuKKi-OS:** optional runtime/orchestration for supported software workloads; not a laboratory safety controller by implication.
+- **Overhauled:** optional heterogeneous compute for supported simulation and analysis; acceleration does not validate a model.
+- **Chaos Engine:** optional scheduling for computational workloads; scheduling behavior is not scientific evidence.
+
+These are proposed integration boundaries, not claims that connectors are implemented. Each repository retains its own release history and license. A shared manifest does not merge ownership or licensing.
+
+## Evidence discipline
+
+Use explicit statuses: `proposed`, `modeled`, `simulated`, `fabricated`, `measured`, `replicated`, `integrated`, and `qualified`. These are not an automatic linear maturity ladder. Every material claim should link to the artifact and method that support it.
+
+A QR code is a locator, not proof of authorship, ownership, correctness, or authenticity. A digest detects change relative to a trusted expected digest; a signature binds a manifest to a signing key but does not prove scientific truth.
 
 ## Existing DOI preservation
 
 Existing DOI: https://doi.org/10.5281/zenodo.25182194
 
-Treat this identifier as immutable. Do not silently replace its title, creators,
-files, or scholarly scope with the new hardware-architecture manuscript.
-First inspect its Zenodo record and compare the proposed material with its
-existing scope. If the new manuscript is a distinct scholarly output, create
-a separate Zenodo record/DOI and connect the records using accurate DataCite
-related-identifier relationships. Never claim a DOI has been updated until
-Zenodo confirms the deposit and metadata.
+Treat this identifier as immutable. Do not silently replace its title, creators, files, or scholarly scope with a distinct hardware-architecture manuscript. Inspect the Zenodo record first; if the new manuscript is a distinct scholarly output, create a separate record and connect records using accurate DataCite related-identifier relationships. Never claim a DOI has been updated until Zenodo confirms the deposit and metadata.
 
-## Scope
+## Attribution and third-party materials
 
-- YuKKi-OS: OS/runtime/orchestration source and release evidence.
-- Overhauled: heterogeneous execution and accelerator interoperability.
-- Stovecoil: discovery, telemetry, and provenance implementation.
-- Chaos Engine: scheduling/placement methods and validation.
-- Crawler/runtime components: distinct implementations and their own evidence.
-- Research: manuscripts, datasets, benchmark protocols, results, and references.
-- Hardware/materials: vendor specifications, standards, papers, and experimental evidence.
-- Hardware topology: microcircuits, nanocircuits, and atomtronics, with domain-specific physical descriptors and evidence levels.
+Use named individual creators only when attribution is confirmed. Do not infer team membership from commit authorship alone or invent ORCID iDs. Record third-party papers, standards, datasets, datasheets, exact versions, access dates, URLs/DOIs, and license obligations. Human contributors remain responsible for claims, citations, validation, and final approval.
 
-See [Hardware topology documentation](docs/HARDWARE_TOPOLOGY.md) for the taxonomy, typed topology model, cross-domain integration rules, and research gates.
+## Data model and QR generation
 
-Keep each repository's release history and licensing separate. A shared ecosystem
-manifest links records; it does not merge ownership or licenses.
+- Ecosystem manifest: `schemas/manifest.template.json` (contains deliberate unresolved `TBD` values).
+- Hardware topology: `schemas/topology.schema.json` (draft schema; not yet a stable standard).
+- QR generator: `tools/generate_qr.py` (requires reviewed, stable HTTPS resolver URLs).
 
-## Attribution policy
-
-Use named individual creators only when the person has confirmed the attribution.
-Use contributors and CRediT roles for team members, with each person's consent
-and verified role. Do not infer team membership from commit authorship alone.
-Do not invent ORCID iDs. ORCID is currently **not supplied** and remains optional
-until the relevant researcher provides and authorizes it.
-
-Record AI assistance transparently where relevant, but do not list an AI system
-as a human author or invent human contributions. Human authors remain responsible
-for claims, citations, validation, and final approval.
-
-For third-party materials:
-- cite the original paper, standard, datasheet, or upstream project;
-- record exact version, access date, and URL/DOI;
-- preserve license notices and attribution requirements;
-- distinguish background technology from original project contribution;
-- do not imply endorsement, partnership, or ownership.
-
-## QR hierarchy
-
-Use stable HTTPS resolver URLs under a domain controlled by the project, or
-persistent DOI URLs after records exist. Do not mint QR codes against temporary
-preview URLs, guessed GitHub paths, or unpublished DOI targets.
-
-Recommended QR classes:
-- MASTER: ecosystem landing page and current signed manifest.
-- PUBLICATION: one DOI/version record.
-- REPOSITORY: repository landing page plus pinned release/commit.
-- COMPONENT: a distinct subsystem or research chapter.
-- CONTRIBUTOR: public contributor profile, only with consent.
-- EVIDENCE: benchmark, dataset, standard, paper, or hardware datasheet.
-- VERIFICATION: manifest digest and signature-verification instructions.
-
-Every QR target should resolve to a human-readable page and expose machine-readable
-JSON. QR payloads should be short stable URLs, not large embedded JSON blobs.
-
-## Integrity and change control
-
-1. Canonicalize JSON (RFC 8785 JCS recommended) before hashing.
-2. Compute SHA-256 over the canonical manifest bytes.
-3. Sign the digest using a project-controlled signing key (e.g. Ed25519).
-4. Publish the manifest, detached signature, public-key fingerprint, and
-   verification instructions together.
-5. Keep prior manifests and signatures; never rewrite history.
-6. A changed manifest creates a new version and digest.
-7. Keep signing keys out of repositories and QR payloads. Provide key rotation
-   and revocation procedures.
-
-A hash alone detects change only when the expected hash is trusted. A signature
-binds the manifest to a signing key; it does not prove the truth of its claims.
-
-## Data model
-
-See `schemas/manifest.template.json`. All `TBD` values are deliberate unresolved
-fields. Do not publish a final manifest until the primary landing URL, repository
-release references, contributor approvals, licenses, and evidence references
-have been reviewed.
-
-## QR generation
-
-See `tools/generate_qr.py`. It requires explicit resolver URLs in a reviewed
-configuration file. It intentionally refuses placeholder values and does not
-generate a master QR pointing to the existing DOI unless that DOI is confirmed
-to represent the master ecosystem landing page.
+Do not publish a final manifest or generate canonical QR codes until the resolver domain, release references, contributor approvals, licenses, and evidence records have been reviewed.
 
 ## License
 
-Kovert's original blueprint and code are licensed under **GNU GPL-3.0-or-later**.
-See `LICENSE`. Third-party materials retain their own licenses and notices.
-The ecosystem manifest does not override the individual licenses of YuKKi-OS,
-Overhauled, Stovecoil, or other linked projects.
+Kovert's original blueprint and code are licensed under **GNU GPL-3.0-or-later**. Third-party materials retain their own licenses and notices. This does not change the licenses of YuKKi-OS, Overhauled, Stovecoil, or other linked projects.
 
 ## Release gates
 
-- [ ] Inspect and confirm the existing Zenodo DOI record and scope.
-- [ ] Confirm the canonical project-controlled resolver domain.
-- [ ] Confirm contributor names, roles, affiliations (if any), and consent.
-- [ ] Obtain ORCID iDs only from contributors who choose to provide them.
-- [ ] Inventory repository release tags/commits and licenses.
-- [ ] Inventory external references and third-party notices.
-- [ ] Decide whether the new manuscript is a new DOI record or a version of an existing work.
-- [ ] Validate DataCite relatedIdentifier direction and relationType.
-- [ ] Generate QR codes only after URLs are stable.
-- [ ] Scan-test QR codes on multiple devices and verify HTTPS destinations.
-- [ ] Publish manifest, digest, signature, and attribution statement.
-- [ ] Archive previous manifest versions.
+- [ ] Verify research references and full bibliographic metadata.
+- [ ] Review domain schemas, units, edge types, and negative validation fixtures.
+- [ ] Add public-source examples for all three physical domains; label synthetic data clearly.
+- [ ] Confirm canonical resolver domain and immutable revision behavior.
+- [ ] Confirm contributor names, roles, and consent.
+- [ ] Inventory repository release tags, licenses, and third-party notices.
+- [ ] Inspect existing DOI scope and decide whether a separate DOI is required.
+- [ ] Implement and test schema validation, canonicalization, signatures, and key rotation.
+- [ ] Generate QR codes only after URLs are stable and scan-test them.
+- [ ] Publish manifests, digests, signatures, evidence, and attribution statements.
 
-## Standards and guidance
+## Research references
 
-- ISO/IEC 18004:2024 — QR Code symbology.
-- DataCite Metadata Schema — creators, contributors, identifiers, and related works.
-- DataCite software citation and versioning guidance.
-- CRediT — Contributor Roles Taxonomy.
-- ORCID — researcher identifiers (optional; never fabricate).
-- SPDX — software component and license identification.
-- RFC 8785 — JSON Canonicalization Scheme.
-- RFC 8032 — Ed25519 signatures.
+- IEEE Electronics Packaging Society, [Heterogeneous Integration Roadmap](https://eps.ieee.org/technology/heterogeneous-integration-roadmap/).
+- Jayachandran et al. (2024), [3D integration of 2D electronics](https://www.nature.com/articles/s44287-024-00038-5), *Nature Reviews Electrical Engineering*.
+- Amico et al. (2022), [Atomtronic circuits: From many-body physics to quantum technologies](https://doi.org/10.1103/RevModPhys.94.041001), *Reviews of Modern Physics*.
+- Su et al. (2016), [Chemical principles of single-molecule electronics](https://www.nature.com/articles/natrevmats20162), *Nature Reviews Materials*.
+- [Concepts in the design and engineering of single-molecule electronic devices](https://www.nature.com/articles/s42254-019-0022-x), *Nature Reviews Physics*.
+- [Perspective on new implementations of atomtronic circuits](https://iopscience.iop.org/article/10.1088/2058-9565/ad48b2).
 
 ## Publication disclaimer
 
-This package is an architecture and governance blueprint. It does not assert that
-the proposed hardware architecture has been implemented, experimentally validated,
-peer reviewed, or deposited under the supplied DOI.
+This repository is a research and architecture blueprint. It does not assert that the proposed hardware architecture has been implemented, fabricated, experimentally validated, peer reviewed, or deposited under the supplied DOI.
