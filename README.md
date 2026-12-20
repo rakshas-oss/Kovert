@@ -19,6 +19,7 @@ The research motivation is that these fields face different physical limits but 
 - [Hardware topology taxonomy](docs/HARDWARE_TOPOLOGY.md)
 - [Reference architecture and trust boundaries](docs/REFERENCE_ARCHITECTURE.md)
 - [Structural topology diagrams](docs/diagrams/DOMAIN_TOPOLOGIES.md)
+- [Photonic flip-flop candidate topologies](docs/images/photonic-flipflop-candidates.svg)
 - [Draft typed topology schema](schemas/topology.schema.json)
 - [QR routing and aggregation](docs/QR_AGGREGATION.md)
 - [Attribution policy](docs/ATTRIBUTION.md)
@@ -62,6 +63,14 @@ flowchart TB
 ```
 
 See the domain diagrams for package-level microcircuit structure, molecular-junction structure, atomtronic ring topology, and the evidence flow.
+
+### Optical flip-flop: candidate circuit columns
+
+The following graphic expands the uploaded dual-mode photonic microcircuit concept into four candidate topology blocks: a bistable SR core, write/reset conditioning, a clocked register chain, and readout/monitoring. These are architecture candidates, not validated device schematics.
+
+![Columnar candidate photonic flip-flop topologies](docs/images/photonic-flipflop-candidates.svg)
+
+The key engineering question is whether the proposed resonator pair can provide two stable, regenerating states with a physically realizable feedback mechanism. The input gates, clock distribution, interstage isolation, tap loss, detector loading, and optical-to-electrical boundaries must be modeled and measured before claiming a working optical flip-flop.
 
 ## Ecosystem boundaries
 
