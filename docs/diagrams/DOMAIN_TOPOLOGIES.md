@@ -92,3 +92,11 @@ flowchart LR
 ```
 
 This last diagram is deliberately abstract. A project record must instantiate each interface with the actual physical mechanism, calibration, operating range, noise, latency, and evidence. It must not imply that a single transducer connects all three domains.
+
+## Photonic memory: candidate state mechanisms
+
+The detailed study is maintained in [Photonic flip-flop and optical memory topology candidates](../PHOTONIC_FLIPFLOP_TOPOLOGIES.md). The comparison graphic is [available here](../images/photonic-memory-architecture-options.svg).
+
+The candidate mechanisms are intentionally distinct: nonlinear coupled-resonator bistability with explicit feedback; MZI/interferometric feedback with a nonlinear phase mechanism; phase-change photonic memory with write/verify and read-disturb characterization; and electro-optic hybrid storage as a system reference.
+
+A clocked master/slave register is a separate composition of storage stages, not a synonym for a single SR latch. Its phase non-overlap, interstage isolation, regeneration, reset, and accumulated optical loss must be represented.
