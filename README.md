@@ -135,3 +135,18 @@ Kovert's original blueprint and code are licensed under **GNU GPL-3.0-or-later**
 ## Publication disclaimer
 
 This repository is a research and architecture blueprint. It does not assert that the proposed hardware architecture has been implemented, fabricated, experimentally validated, peer reviewed, or deposited under the supplied DOI.
+
+## Optical flip-flop and memory topology evolution
+
+The original four-column graphic remains the functional decomposition: bistable core, write/reset conditioning, clocked register chain, and readout/monitoring. The expanded study compares four distinct state mechanisms:
+
+- nonlinear coupled-resonator bistability;
+- an interferometric MZI feedback latch;
+- a phase-change photonic memory cell;
+- an electro-optic hybrid latch as the reference baseline.
+
+[Read the architecture study](docs/PHOTONIC_FLIPFLOP_TOPOLOGIES.md) · [View the state-mechanism comparison](docs/images/photonic-memory-architecture-options.svg)
+
+A phase-change cell is non-volatile memory, not automatically an SR latch; a photonic gate is not memory unless a state-retention mechanism is demonstrated. A passive coupled-resonator pair alone does not prove bistability. The clocked master/slave register is treated separately from the SR core, with phase non-overlap, interstage isolation, regeneration, cascade loss, and reset behavior as explicit design obligations.
+
+These remain candidate topologies. No speed, energy, density, or scalability advantage is claimed without matched models and measurements.
