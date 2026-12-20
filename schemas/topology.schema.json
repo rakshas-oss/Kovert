@@ -1,0 +1,408 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kovert.example/schemas/topology-0.1.schema.json",
+  "title": "Kovert Typed Hardware Topology",
+  "description": "Draft envelope for provenance-linked microcircuit, nanocircuit, and atomtronic topology records. Replace example schema URL before publication.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "topology_id",
+    "revision",
+    "platform",
+    "graph",
+    "evidence",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "kovert.topology/0.1"
+    },
+    "topology_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "modeled",
+        "simulated",
+        "fabricated",
+        "measured",
+        "replicated",
+        "integrated",
+        "qualified"
+      ]
+    },
+    "platform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "subclass",
+        "physical_scale",
+        "operating_conditions"
+      ],
+      "properties": {
+        "domain": {
+          "enum": [
+            "microcircuit",
+            "nanocircuit",
+            "atomtronic"
+          ]
+        },
+        "subclass": {
+          "type": "string",
+          "minLength": 1
+        },
+        "physical_scale": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/quantity"
+          },
+          "minItems": 1
+        },
+        "operating_conditions": {
+          "type": "object"
+        },
+        "materials_or_species": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "transport_regime": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "graph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nodes",
+        "edges",
+        "ports"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edge"
+          }
+        },
+        "ports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/port"
+          }
+        }
+      }
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "model_family",
+          "assumptions"
+        ],
+        "properties": {
+          "model_family": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "validity_domain": {
+            "type": "object"
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "fabrication_or_preparation": {
+      "type": "object"
+    },
+    "control_and_readout": {
+      "type": "object"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "evidence_id",
+          "kind",
+          "claim",
+          "artifact",
+          "status"
+        ],
+        "properties": {
+          "evidence_id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "design",
+              "simulation",
+              "fabrication",
+              "measurement",
+              "replication",
+              "integration",
+              "qualification",
+              "publication",
+              "dataset"
+            ]
+          },
+          "claim": {
+            "type": "string"
+          },
+          "artifact": {
+            "type": "string",
+            "format": "uri"
+          },
+          "status": {
+            "enum": [
+              "proposed",
+              "modeled",
+              "simulated",
+              "fabricated",
+              "measured",
+              "replicated",
+              "integrated",
+              "qualified"
+            ]
+          },
+          "method": {
+            "type": "string"
+          },
+          "uncertainty": {
+            "type": "object"
+          },
+          "sample_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "tool_or_instrument": {
+            "type": "string"
+          },
+          "calibration_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "created",
+        "sources"
+      ],
+      "properties": {
+        "created": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "derived_from": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "conversion_log": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "creator": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "license": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "quantity": {
+      "type": "object",
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "uncertainty": {
+          "type": "number",
+          "minimum": 0
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "node": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "domain"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "domain": {
+          "enum": [
+            "microcircuit",
+            "nanocircuit",
+            "atomtronic",
+            "interface"
+          ]
+        },
+        "attributes": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "edge": {
+      "type": "object",
+      "required": [
+        "id",
+        "source",
+        "target",
+        "coupling_type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "coupling_type": {
+          "enum": [
+            "electrical",
+            "thermal",
+            "optical",
+            "mechanical",
+            "magnetic",
+            "matter_wave",
+            "fluidic",
+            "control",
+            "data",
+            "other"
+          ]
+        },
+        "direction": {
+          "enum": [
+            "directed",
+            "bidirectional",
+            "undirected"
+          ]
+        },
+        "model_ref": {
+          "type": "string"
+        },
+        "evidence_ref": {
+          "type": "string"
+        },
+        "attributes": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "port": {
+      "type": "object",
+      "required": [
+        "id",
+        "node_id",
+        "signal_or_carrier"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "node_id": {
+          "type": "string"
+        },
+        "signal_or_carrier": {
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "input",
+            "output",
+            "bidirectional"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "operating_range": {
+          "type": "object"
+        },
+        "calibration_ref": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
