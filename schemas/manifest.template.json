@@ -1,0 +1,37 @@
+{
+  "manifest_schema": "rakshas-oss-provenance/1.0",
+  "status": "draft",
+  "created": null,
+  "project": {
+    "name": "Rakshas-OSS",
+    "canonical_resolver": "TBD",
+    "master_record": "TBD",
+    "scope": ["YuKKi-OS", "Overhauled", "Stovecoil", "Chaos Engine", "crawler and WASM runtime components", "research outputs", "datasets and benchmarks", "hardware and materials references"]
+  },
+  "existing_identifiers": [{
+    "type": "DOI",
+    "value": "10.5281/zenodo.25182194",
+    "url": "https://doi.org/10.5281/zenodo.25182194",
+    "relationship_to_new_hardware_manuscript": "TBD after record inspection",
+    "preservation_policy": "Do not overwrite or repurpose this DOI."
+  }],
+  "publications": [],
+  "repositories": [
+    {"name": "YuKKi-OS", "url": "TBD", "release_or_commit": "TBD", "license": "TBD"},
+    {"name": "Overhauled", "url": "TBD", "release_or_commit": "TBD", "license": "TBD"},
+    {"name": "Stovecoil", "url": "TBD", "release_or_commit": "TBD", "license": "TBD"}
+  ],
+  "contributors": [{
+    "name": "TBD — contributor confirmation required",
+    "role": "TBD — use CRediT taxonomy",
+    "orcid": null,
+    "affiliation": null,
+    "consent_status": "pending"
+  }],
+  "third_party_references": [],
+  "software_components": [],
+  "hardware_evidence": [],
+  "qr_routes": {"master": "TBD", "publication": [], "repository": [], "component": [], "contributor": [], "evidence": [], "verification": "TBD"},
+  "integrity": {"canonicalization": "RFC 8785 JCS", "digest": "SHA-256", "signature": "Ed25519", "digest_value": "TBD after canonicalization", "signature_file": "TBD", "public_key_fingerprint": "TBD"},
+  "governance": {"attribution_model": "team", "orcid_status": "not supplied", "ai_assistance_disclosure": "Disclose material AI assistance; human contributors retain responsibility.", "license_policy": "Preserve per-repository and per-component licenses; do not assume a single ecosystem-wide license."}
+}
