@@ -19,7 +19,9 @@ The research motivation is that these fields face different physical limits but 
 - [Hardware topology taxonomy](docs/HARDWARE_TOPOLOGY.md)
 - [Reference architecture and trust boundaries](docs/REFERENCE_ARCHITECTURE.md)
 - [Structural topology diagrams](docs/diagrams/DOMAIN_TOPOLOGIES.md)
+- [Three-domain provenance overview](docs/images/three-domain-provenance-overview.svg)
 - [Photonic flip-flop candidate topologies](docs/images/photonic-flipflop-candidates.svg)
+- [Photonic memory engineering overview](docs/images/photonic-memory-engineering-overview.svg)
 - [Draft typed topology schema](schemas/topology.schema.json)
 - [QR routing and aggregation](docs/QR_AGGREGATION.md)
 - [Attribution policy](docs/ATTRIBUTION.md)
@@ -61,6 +63,10 @@ flowchart TB
   G --> P
   P --> I --> Q
 ```
+
+The overview graphic below gives technologists a visual map of the three physical domains and the shared Kovert record path. The common layer standardizes description and evidence; it does not claim that electrical, nanoscale-transport, and matter-wave systems share a physical model.
+
+![Three physical domains and Kovert's shared provenance framework](docs/images/three-domain-provenance-overview.svg)
 
 See the domain diagrams for package-level microcircuit structure, molecular-junction structure, atomtronic ring topology, and the evidence flow.
 
@@ -145,7 +151,9 @@ The original four-column graphic remains the functional decomposition: bistable 
 - a phase-change photonic memory cell;
 - an electro-optic hybrid latch as the reference baseline.
 
-[Read the architecture study](docs/PHOTONIC_FLIPFLOP_TOPOLOGIES.md) · [View the state-mechanism comparison](docs/images/photonic-memory-architecture-options.svg)
+[Read the architecture study](docs/PHOTONIC_FLIPFLOP_TOPOLOGIES.md) · [View the state-mechanism comparison](docs/images/photonic-memory-architecture-options.svg) · [View the engineering system overview](docs/images/photonic-memory-engineering-overview.svg)
+
+![Photonic memory candidates, system boundary and evidence gates](docs/images/photonic-memory-engineering-overview.svg)
 
 A phase-change cell is non-volatile memory, not automatically an SR latch; a photonic gate is not memory unless a state-retention mechanism is demonstrated. A passive coupled-resonator pair alone does not prove bistability. The clocked master/slave register is treated separately from the SR core, with phase non-overlap, interstage isolation, regeneration, cascade loss, and reset behavior as explicit design obligations.
 
