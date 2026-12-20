@@ -302,3 +302,23 @@ semiconductor device physics, quantum transport, molecular electronics,
 ultracold-atom matter-wave circuits, atom-chip technology, and precision
 measurement. Record exact editions, identifiers, and access dates; this
 document intentionally does not invent citations or assert a standards mapping.
+
+## 12. Photonic and electro-optic microcircuit topologies
+
+Photonic circuits belong in the microcircuit domain when they are integrated optical/electrical devices or packaged photonic systems. Preserve optical propagation and coupling as typed optical edges; do not flatten them into generic digital nets.
+
+For optical memory and flip-flop candidates, model these as separate functional blocks:
+- state element: nonlinear resonator pair, interferometric feedback element, or phase-change cell;
+- write/reset path: optical or electro-optic gates, pulse shaping, and input isolation;
+- feedback/regeneration: optical loop, gain section, nonlinear phase response, or optoelectronic receiver/driver;
+- clocking: optical/electrical distribution, phase relationship, skew, jitter, and non-overlap;
+- readout: tap couplers, photodetectors, receiver thresholds, and fan-out;
+- supervision: bias, wavelength/phase calibration, thermal sensing, and fault handling.
+
+A photonic gate is not a memory element unless a retention mechanism is identified. A phase-change cell is a distinct non-volatile memory class, not automatically an SR latch. A passive resonator pair does not establish bistability without a demonstrated nonlinear or feedback mechanism.
+
+Record wavelength, linewidth, polarization assumptions, optical power, coupling coefficients, insertion loss, detector loading, nonlinear model, feedback delay/gain/noise, thermal crosstalk, and operating range. Keep electrical control and optical state paths distinct in the graph.
+
+For clocked storage, model master/slave phases, interstage isolation, race-through prevention, reset behavior, and cascade loss explicitly. Compare all-optical candidates against an electro-optic hybrid reference using matched system boundaries. Do not claim speed, energy, density, or scalability advantages without comparable simulation or measurement evidence.
+
+See [Photonic flip-flop topology candidates](PHOTONIC_FLIPFLOP_TOPOLOGIES.md).
