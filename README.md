@@ -38,6 +38,9 @@ Zenodo confirms the deposit and metadata.
 - Crawler/runtime components: distinct implementations and their own evidence.
 - Research: manuscripts, datasets, benchmark protocols, results, and references.
 - Hardware/materials: vendor specifications, standards, papers, and experimental evidence.
+- Hardware topology: microcircuits, nanocircuits, and atomtronics, with domain-specific physical descriptors and evidence levels.
+
+See [Hardware topology documentation](docs/HARDWARE_TOPOLOGY.md) for the taxonomy, typed topology model, cross-domain integration rules, and research gates.
 
 Keep each repository's release history and licensing separate. A shared ecosystem
 manifest links records; it does not merge ownership or licenses.
