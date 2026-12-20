@@ -142,3 +142,9 @@ No integration should require changing YuKKi-OS or other repositories merely to 
 6. Add canonicalization, digest, signature verification, and key rotation documentation.
 7. Add resolver contract and QR lifecycle.
 8. Evaluate against unstructured and generic-graph baselines before claiming utility.
+
+## Photonic memory adapter considerations
+
+Photonic/electro-optic designs are represented as microcircuit-domain records with typed optical and electrical ports. The domain adapter should preserve optical wavelength, polarization, propagation direction, coupling, and insertion-loss metadata; resonator/interferometer geometry and nonlinear or phase-change model references; explicit feedback and regeneration paths; modulator, detector, driver, clock, reset, and thermal-control boundaries; and state definitions, switching protocol, retention/read-disturb evidence, and readout uncertainty.
+
+Do not collapse optical paths into electrical connectivity or treat a software-level logic diagram as a physical netlist. Candidate photonic memory mechanisms and their evidence obligations are detailed in [PHOTONIC_FLIPFLOP_TOPOLOGIES.md](PHOTONIC_FLIPFLOP_TOPOLOGIES.md).
