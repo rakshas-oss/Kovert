@@ -2,6 +2,10 @@
 
 Status: **proposed architecture study**. These alternatives decompose the dual-mode photonic flip-flop concept into distinct physical state mechanisms and the support circuits required for useful storage. None is a validated device design.
 
+![Photonic memory candidates, supporting system layers and evidence gates](images/photonic-memory-engineering-overview.svg)
+
+*Figure 1. Four candidate state mechanisms are compared with the circuit-level support stack and the evidence required before making performance claims. All blocks are conceptual.*
+
 ## 1. Design question
 
 A photonic logic gate is not automatically a memory element. A flip-flop needs at least two distinguishable states, a mechanism that retains the selected state after the write stimulus ends, controlled state transitions, and a readout that does not destroy or ambiguously load the state.
