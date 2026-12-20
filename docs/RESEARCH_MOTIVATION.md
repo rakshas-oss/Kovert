@@ -8,6 +8,10 @@ Kovert should not attempt to unify microcircuits, nanocircuits, and atomtronics 
 
 The common problem is not that all three are "circuits". The common problem is that each domain produces complex, evolving systems whose structure, operating conditions, models, interfaces, and evidence are difficult to preserve across teams and tools. A typed topology and provenance layer can preserve those distinctions while allowing carefully specified system-level connections.
 
+![Three physical domains mapped to Kovert's shared topology and evidence workflow](images/three-domain-provenance-overview.svg)
+
+*Figure 1. Domain-specific physical systems enter a shared record and evidence workflow. The shared layer standardizes description and traceability; domain adapters retain the actual physical semantics.*
+
 ## 1. Microcircuits: system capability is increasingly an integration problem
 
 ### Motivation
