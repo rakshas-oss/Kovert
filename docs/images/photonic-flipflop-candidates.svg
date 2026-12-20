@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+<title id="title">Candidate photonic flip-flop topologies and supporting circuits</title>
+<desc id="desc">Four columnar candidate schematics: a cross-coupled resonator bistable core, set/reset input conditioning, a clocked register chain, and optical readout with monitoring and fan-out. Conceptual only.</desc>
+<defs>
+  <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#071b3b"/><stop offset="1" stop-color="#06132b"/></linearGradient>
+  <linearGradient id="blue" x2="1"><stop stop-color="#2dd4ff"/><stop offset="1" stop-color="#6875ff"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#59d9ff"/></marker>
+  <style>
+    .panel{fill:url(#bg);stroke:#3b82f6;stroke-width:2}.head{fill:#0b2b58}.h{font:700 27px sans-serif;fill:#fff}.t{font:20px sans-serif;fill:#e8f2ff}.s{font:16px sans-serif;fill:#c9d8ef}.cyan{fill:none;stroke:#36d8ff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;filter:url(#glow)}.violet{fill:none;stroke:#9b8cff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;filter:url(#glow)}.green{fill:none;stroke:#55e6a5;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;filter:url(#glow)}.amber{fill:none;stroke:#ffb454;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;filter:url(#glow)}.node{fill:#122c52;stroke:#c5eaff;stroke-width:3}.ring{fill:none;stroke:#54dfff;stroke-width:8;filter:url(#glow)}.ring2{fill:none;stroke:#a18bff;stroke-width:5;filter:url(#glow)}.box{fill:#102e58;stroke:#62cfff;stroke-width:3}.white{fill:#fff}
+  </style>
+</defs>
+<rect width="1600" height="1000" fill="#f4f7fb"/>
+<rect x="24" y="20" width="1552" height="82" rx="18" fill="#0a2854"/>
+<text x="800" y="73" text-anchor="middle" class="h" font-size="35">Candidate Photonic Flip-Flop Topologies &amp; Supporting Circuits</text>
+
+<!-- column 1 -->
+<rect class="panel" x="24" y="128" width="376" height="650" rx="18"/>
+<path class="head" d="M42 128H382Q400 128 400 146V194H24V146Q24 128 42 128Z"/>
+<text x="212" y="170" text-anchor="middle" class="h">1. Bistable SR Core</text>
+<text x="212" y="230" text-anchor="middle" class="t">Control / bias / clock</text>
+<path class="violet" d="M212 245V285" marker-end="url(#arr)"/>
+<circle class="ring" cx="145" cy="365" r="55"/><circle class="ring2" cx="145" cy="365" r="44"/>
+<circle class="ring" cx="278" cy="535" r="55"/><circle class="ring2" cx="278" cy="535" r="44"/>
+<path class="green" d="M45 365H85" marker-end="url(#arr)"/><text x="44" y="340" class="t">SET (S)</text>
+<path class="amber" d="M45 535H85" marker-end="url(#arr)"/><text x="44" y="510" class="t">RESET (R)</text>
+<path class="green" d="M200 365H340" marker-end="url(#arr)"/><text x="345" y="372" class="t">Q</text>
+<path class="amber" d="M333 535H360" marker-end="url(#arr)"/><text x="344" y="570" class="t">Q̅</text>
+<path class="cyan" d="M145 420V465Q145 485 165 485H250Q278 485 278 480V450"/>
+<path class="violet" d="M278 480V445Q278 425 258 425H175Q145 425 145 420"/>
+<text x="212" y="655" text-anchor="middle" class="t">Cross-coupled resonator pair</text>
+<text x="212" y="684" text-anchor="middle" class="s">Feedback must sustain two stable states</text>
+<text x="212" y="713" text-anchor="middle" class="s">without relying on a transient pulse</text>
+
+<!-- column 2 -->
+<rect class="panel" x="416" y="128" width="376" height="650" rx="18"/>
+<path class="head" d="M434 128H774Q792 128 792 146V194H416V146Q416 128 434 128Z"/>
+<text x="604" y="170" text-anchor="middle" class="h">2. Write / Reset Path</text>
+<text x="445" y="278" class="t">SET input</text><path class="green" d="M450 300H505" marker-end="url(#arr)"/>
+<rect class="box" x="510" y="260" width="130" height="76" rx="12"/><text x="575" y="290" text-anchor="middle" class="t">Modulator</text><text x="575" y="315" text-anchor="middle" class="s">gate / pulse</text>
+<path class="cyan" d="M640 298H690V390"/>
+<circle class="ring" cx="690" cy="420" r="43"/>
+<text x="445" y="470" class="t">Write enable</text><path class="violet" d="M450 495H510" marker-end="url(#arr)"/>
+<rect class="box" x="510" y="465" width="80" height="58" rx="10"/><text x="550" y="501" text-anchor="middle" class="s">Gate</text><path class="violet" d="M590 494L640 450L657 447"/>
+<text x="445" y="590" class="t">RESET input</text><path class="amber" d="M450 615H505" marker-end="url(#arr)"/>
+<rect class="box" x="510" y="580" width="130" height="76" rx="12"/><text x="575" y="610" text-anchor="middle" class="t">Modulator</text><text x="575" y="635" text-anchor="middle" class="s">gate / pulse</text>
+<path class="amber" d="M640 618H690V465"/>
+<text x="604" y="710" text-anchor="middle" class="s">Input isolation and pulse shaping</text>
+
+<!-- column 3 -->
+<rect class="panel" x="808" y="128" width="376" height="650" rx="18"/>
+<path class="head" d="M826 128H1166Q1184 128 1184 146V194H808V146Q808 128 826 128Z"/>
+<text x="996" y="170" text-anchor="middle" class="h">3. Clocked Register Chain</text>
+<text x="996" y="245" text-anchor="middle" class="t">Clock distribution / phase control</text>
+<path class="violet" d="M880 270H1110M880 270V315M995 270V315M1110 270V315" marker-end="url(#arr)"/>
+<path class="green" d="M835 420H860" marker-end="url(#arr)"/><text x="830" y="390" class="t">D in</text>
+<g>
+<rect class="node" x="865" y="350" width="72" height="145" rx="12"/><circle class="ring" cx="901" cy="420" r="25"/>
+<rect class="node" x="980" y="350" width="72" height="145" rx="12"/><circle class="ring" cx="1016" cy="420" r="25"/>
+<rect class="node" x="1095" y="350" width="72" height="145" rx="12"/><circle class="ring" cx="1131" cy="420" r="25"/>
+</g>
+<path class="cyan" d="M937 420H980M1052 420H1095" marker-end="url(#arr)"/>
+<path class="green" d="M1167 420H1175" marker-end="url(#arr)"/><text x="1128" y="545" class="t">Q out</text>
+<path class="violet" d="M901 495V560H1016V495M1016 495V590H1131V495"/>
+<text x="996" y="650" text-anchor="middle" class="t">Candidate cascaded storage stages</text>
+<text x="996" y="682" text-anchor="middle" class="s">Check clock skew, regeneration, and isolation</text>
+<text x="996" y="711" text-anchor="middle" class="s">before treating stages as a usable register</text>
+
+<!-- column 4 -->
+<rect class="panel" x="1200" y="128" width="376" height="650" rx="18"/>
+<path class="head" d="M1218 128H1558Q1576 128 1576 146V194H1200V146Q1200 128 1218 128Z"/>
+<text x="1388" y="158" text-anchor="middle" class="h">4. Readout &amp;</text><text x="1388" y="187" text-anchor="middle" class="h">Monitoring / Fan-out</text>
+<path class="green" d="M1235 355H1300V300H1340" marker-end="url(#arr)"/>
+<path class="amber" d="M1235 355H1300V510H1340" marker-end="url(#arr)"/>
+<path class="cyan" d="M1340 300H1370M1340 510H1370"/>
+<rect class="box" x="1370" y="260" width="145" height="80" rx="12"/><text x="1442" y="294" text-anchor="middle" class="t">Photodetector</text><text x="1442" y="318" text-anchor="middle" class="s">Q monitor</text>
+<rect class="box" x="1370" y="470" width="145" height="80" rx="12"/><text x="1442" y="504" text-anchor="middle" class="t">Photodetector</text><text x="1442" y="528" text-anchor="middle" class="s">Q̅ monitor</text>
+<path class="green" d="M1515 300H1550" marker-end="url(#arr)"/><path class="amber" d="M1515 510H1550" marker-end="url(#arr)"/>
+<text x="1388" y="615" text-anchor="middle" class="t">Tap couplers + monitor ports</text>
+<text x="1388" y="647" text-anchor="middle" class="s">Budget tap loss and detector loading</text>
+<text x="1388" y="678" text-anchor="middle" class="s">Electrical readout is a conversion boundary</text>
+<text x="1388" y="709" text-anchor="middle" class="s">not a free optical fan-out</text>
+
+<!-- pipeline -->
+<rect x="30" y="812" width="1540" height="100" rx="18" fill="#e7eef8" stroke="#9ab4d8" stroke-width="2"/>
+<g class="t" fill="#0a2854">
+<rect x="52" y="832" width="285" height="60" rx="12" fill="#0a2854"/><text x="194" y="869" text-anchor="middle" class="h">Optical source</text>
+<path d="M345 862H395" stroke="#0a2854" stroke-width="5" marker-end="url(#arr)"/>
+<rect x="410" y="832" width="300" height="60" rx="12" fill="#0a2854"/><text x="560" y="869" text-anchor="middle" class="h">Input conditioning</text>
+<path d="M718 862H768" stroke="#0a2854" stroke-width="5" marker-end="url(#arr)"/>
+<rect x="783" y="832" width="300" height="60" rx="12" fill="#0a2854"/><text x="933" y="869" text-anchor="middle" class="h">Bistable core</text>
+<path d="M1090 862H1140" stroke="#0a2854" stroke-width="5" marker-end="url(#arr)"/>
+<rect x="1155" y="832" width="390" height="60" rx="12" fill="#0a2854"/><text x="1350" y="869" text-anchor="middle" class="h">Readout / next stage</text>
+</g>
+<rect x="30" y="930" width="1540" height="48" rx="12" fill="#fff1d9" stroke="#d9a54b"/>
+<text x="800" y="961" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700" fill="#513c16">Conceptual candidates only — verify bistability, feedback physics, insertion loss, noise, energy, timing, and fabrication feasibility.</text>
+</svg>
