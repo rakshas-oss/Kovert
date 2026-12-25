@@ -1,5 +1,7 @@
 # Photonic flip-flop and optical memory topology candidates
 
+> **Plain-language guide:** SR means set-reset, DFF is a D-type flip-flop, MZI is a Mach–Zehnder interferometer, and PCM is phase-change material. Candidate designs are not experimentally validated devices. See the [glossary of abbreviations and terms](GLOSSARY.md).
+
 Status: **proposed architecture study**. These alternatives decompose the dual-mode photonic flip-flop concept into distinct physical state mechanisms and the support circuits required for useful storage. None is a validated device design.
 
 ![Photonic memory candidates, supporting system layers and evidence gates](images/photonic-memory-engineering-overview.svg)

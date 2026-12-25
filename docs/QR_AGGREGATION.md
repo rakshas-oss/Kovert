@@ -1,5 +1,7 @@
 # QR routing and aggregation specification
 
+> **Plain-language guide:** QR means Quick Response code. URL and URI identify resources; DOI identifies a research object. A locator does not authenticate the evidence. See the [glossary of abbreviations and terms](GLOSSARY.md).
+
 ## URL shape (illustrative; do not deploy literally)
 
 `https://<project-controlled-domain>/p/<stable-record-id>`
