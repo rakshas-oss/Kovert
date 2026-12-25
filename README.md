@@ -96,10 +96,13 @@ A QR code is a locator, not proof of authorship, ownership, correctness, or auth
 
 ## Research publications and DOI preservation
 
-- **Architectural Review and Reproducibility Assessment of the Rakshas-OSS Research Program** — Aditya Muralidhar (2026), v1.0. [Zenodo record](https://zenodo.org/records/25461150?utm_source=chatgpt.com) · [DOI: 10.5281/zenodo.25461150](https://doi.org/10.5281/zenodo.25461150). CC BY 4.0; author-prepared report, not peer reviewed.
-- **Original research publication:** [DOI: 10.5281/zenodo.25182194](https://doi.org/10.5281/zenodo.25182194).
+These related publications by Aditya Muralidhar provide research context for the Rakshas-OSS ecosystem.
 
-The architectural review is a separate published companion report, linked in Zenodo as a supplement to the original DOI. It covers YuKKi-OS, Overhauled and Stovecoil and provides ecosystem context for Kovert; it is not a publication or validation of Kovert's proposed photonic or other hardware topologies. Preserve the original DOI, its scholarly scope, and its files independently of any future Kovert-specific manuscript.
+- **Research Program, v1.2:** [10.5281/zenodo.25617431](https://doi.org/10.5281/zenodo.25617431); original record [10.5281/zenodo.25182195](https://doi.org/10.5281/zenodo.25182195) and all-versions DOI [10.5281/zenodo.25182194](https://doi.org/10.5281/zenodo.25182194).
+- **Architectural Review and Reproducibility Assessment of the Rakshas-OSS Research Program, v1.1:** [10.5281/zenodo.25617446](https://doi.org/10.5281/zenodo.25617446); prior v1.0 [10.5281/zenodo.25461150](https://doi.org/10.5281/zenodo.25461150) and all-versions DOI [10.5281/zenodo.25461149](https://doi.org/10.5281/zenodo.25461149).
+- **The Conductor and the Fault Lines, v1.0:** [10.5281/zenodo.25621517](https://doi.org/10.5281/zenodo.25621517) — defensive security, QoS and industrial-control boundaries.
+
+The architectural review is a separate companion report to the research program. The security note discusses the computing ecosystem and hardware trust at a high level. These author-prepared CC BY 4.0 publications provide context for Kovert; they do not publish or validate Kovert's proposed photonic, microcircuit, nanocircuit or atomtronic architectures. Preserve the earlier DOI records and their files independently of any future Kovert-specific manuscript.
 
 ## Attribution and third-party materials
 
@@ -141,7 +144,7 @@ Kovert's original blueprint and code are licensed under **GNU GPL-3.0-or-later**
 
 ## Publication disclaimer
 
-This repository is a research and architecture blueprint. It does not assert that the proposed hardware architecture has been implemented, fabricated, experimentally validated, peer reviewed, or itself deposited under either linked DOI.
+This repository is a research and architecture blueprint. It does not assert that the proposed hardware architecture has been implemented, fabricated, experimentally validated, peer reviewed, or itself deposited under any of these related research DOIs.
 
 ## Optical flip-flop and memory topology evolution
 
