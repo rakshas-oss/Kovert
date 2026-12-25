@@ -1,5 +1,7 @@
 # Research motivation: why microcircuits, nanocircuits, and atomtronics belong in one topology framework
 
+> **Plain-language guide:** EDA describes electronic-design software; RF means radio frequency, EM means electromagnetic, and SPICE names a family of circuit simulators. A model is not a measured result. See the [glossary of abbreviations and terms](GLOSSARY.md).
+
 Status: **research synthesis and architecture rationale**. This document distinguishes established research motivations from Kovert's proposed contribution. It does not claim a new physical device, experimental result, or validated unifying theory.
 
 ## Executive thesis

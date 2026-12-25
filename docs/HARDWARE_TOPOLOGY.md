@@ -1,5 +1,7 @@
 # Hardware topology: microcircuits, nanocircuits, and atomtronics
 
+> **Plain-language guide:** IC means integrated circuit, MEMS means tiny mechanical/electrical systems, and PDK means process design kit. The categories describe candidate designs and their evidence requirements. See the [glossary of abbreviations and terms](GLOSSARY.md).
+
 Status: **architecture and research taxonomy**. This document is a design and
 provenance framework, not a claim that every device class or proposed interface
 has been fabricated or experimentally demonstrated.

@@ -1,10 +1,12 @@
 # Kovert — hardware topology, provenance, and QR discovery
 
+> **Plain-language guide:** This is a research blueprint for recording hardware designs and their supporting evidence, not a validated chip or device. The glossary explains electrical, optical, nanoscale and scientific-publication terminology. See the [glossary of abbreviations and terms](docs/GLOSSARY.md).
+
 Status: **research and architecture blueprint**. Physical implementations, hardware integrations, and experimental results must be supported by evidence records; repository documentation alone does not establish them.
 
 ## Purpose
 
-Kovert defines a versioned provenance layer for heterogeneous hardware research and the Rakshas-OSS ecosystem. Its central design principle is to **unify description and evidence without flattening different physical domains into one model**.
+Kovert defines a versioned provenance layer (a record of where information came from and how it changed) for different kinds of hardware research and the Rakshas-OSS ecosystem. A Quick Response (QR) code can point readers to a record but cannot prove it is true. Its central design principle is to **unify description and evidence without flattening different physical domains into one model**.
 
 The hardware scope includes:
 - **Microcircuits:** integrated circuits, microsystems, mixed-signal systems, chiplets, packaging, and heterogeneous integration.
@@ -28,7 +30,7 @@ The research motivation is that these fields face different physical limits but 
 
 ## Architectural thesis
 
-Kovert is a **typed topology and provenance contract**, not a physics simulator, EDA replacement, laboratory controller, or universal hardware runtime.
+Kovert is a **typed topology and provenance contract**, not a physics simulator, electronic design automation (EDA) replacement, laboratory controller, or universal hardware runtime.
 
 Its shared envelope records:
 1. identity and revision;

@@ -1,5 +1,7 @@
 # Attribution ledger — working template
 
+> **Plain-language guide:** DOI is a persistent publication link, ORCID identifies a researcher, and CC BY 4.0 is an attribution license. Keep contributor and licensing evidence accurate. See the [glossary of abbreviations and terms](GLOSSARY.md).
+
 No team member is presumed or named by this template. Complete this ledger only
 after contributors confirm their identity, role, and preferred public attribution.
 

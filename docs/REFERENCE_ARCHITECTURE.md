@@ -1,5 +1,7 @@
 # Kovert reference architecture
 
+> **Plain-language guide:** A topology describes the arrangement of parts; provenance records where information came from. QR is Quick Response code, a locator rather than proof. See the [glossary of abbreviations and terms](GLOSSARY.md).
+
 Status: **proposed software architecture**. This is a design target, not a statement that all services or hardware integrations exist.
 
 ## Design objective
