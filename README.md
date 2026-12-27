@@ -17,6 +17,7 @@ The research motivation is that these fields face different physical limits but 
 
 ## Start here
 
+- [Related Rakshas-OSS projects and integration boundaries](#ecosystem-boundaries)
 - [Research motivation and falsifiable hypotheses](docs/RESEARCH_MOTIVATION.md)
 - [Hardware topology taxonomy](docs/HARDWARE_TOPOLOGY.md)
 - [Reference architecture and trust boundaries](docs/REFERENCE_ARCHITECTURE.md)
@@ -83,9 +84,9 @@ The key engineering question is whether the proposed resonator pair can provide 
 ## Ecosystem boundaries
 
 - **Kovert:** schemas, topology records, provenance, evidence references, integrity, and resolver contract.
-- **Stovecoil:** potential implementation point for bounded discovery, telemetry ingestion, and review-gated registry promotion.
-- **YuKKi-OS:** optional runtime/orchestration for supported software workloads; not a laboratory safety controller by implication.
-- **Overhauled:** optional heterogeneous compute for supported simulation and analysis; acceleration does not validate a model.
+- **[Stovecoil](https://github.com/rakshas-oss/Stovecoil):** potential implementation point for bounded discovery, telemetry ingestion, and review-gated registry promotion.
+- **[YuKKi-OS](https://github.com/rakshas-oss/YuKKi-OS):** optional runtime/orchestration for supported software workloads; not a laboratory safety controller by implication.
+- **[Overhauled](https://github.com/rakshas-oss/overhauled):** optional heterogeneous compute for supported simulation and analysis; acceleration does not validate a model.
 - **Chaos Engine:** optional scheduling for computational workloads; scheduling behavior is not scientific evidence.
 
 These are proposed integration boundaries, not claims that connectors are implemented. Each repository retains its own release history and license. A shared manifest does not merge ownership or licensing.
