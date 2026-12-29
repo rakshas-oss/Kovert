@@ -99,6 +99,8 @@ A QR code is a locator, not proof of authorship, ownership, correctness, or auth
 
 ## Research publications and DOI preservation
 
+Read the [Rakshas-OSS research abstract](https://github.com/rakshas-oss/YuKKi-OS/blob/main/docs/RESEARCH_ABSTRACT.md) for Kovert’s role in documenting hardware models and their origins and links to the three papers on Zenodo.
+
 These related publications by Aditya Muralidhar provide research context for the Rakshas-OSS ecosystem.
 
 - **Research Program, v1.2:** [10.5281/zenodo.25617431](https://doi.org/10.5281/zenodo.25617431); original record [10.5281/zenodo.25182195](https://doi.org/10.5281/zenodo.25182195) and all-versions DOI [10.5281/zenodo.25182194](https://doi.org/10.5281/zenodo.25182194).
