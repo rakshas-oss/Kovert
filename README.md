@@ -103,9 +103,15 @@ Read the [Rakshas-OSS research abstract](https://github.com/rakshas-oss/YuKKi-OS
 
 These related publications by Aditya Muralidhar provide research context for the Rakshas-OSS ecosystem.
 
-- **Research Program, v1.2:** [10.5281/zenodo.25617431](https://doi.org/10.5281/zenodo.25617431); original record [10.5281/zenodo.25182195](https://doi.org/10.5281/zenodo.25182195) and all-versions DOI [10.5281/zenodo.25182194](https://doi.org/10.5281/zenodo.25182194).
-- **Architectural Review and Reproducibility Assessment of the Rakshas-OSS Research Program, v1.1:** [10.5281/zenodo.25617446](https://doi.org/10.5281/zenodo.25617446); prior v1.0 [10.5281/zenodo.25461150](https://doi.org/10.5281/zenodo.25461150) and all-versions DOI [10.5281/zenodo.25461149](https://doi.org/10.5281/zenodo.25461149).
-- **The Conductor and the Fault Lines, v1.0:** [10.5281/zenodo.25621517](https://doi.org/10.5281/zenodo.25621517) — defensive security, QoS and industrial-control boundaries.
+Latest editions (2 January 2027, CC BY 4.0); see [CITATION.cff](CITATION.cff):
+
+- **Research Program, v1.3** — [10.5281/zenodo.25901301](https://doi.org/10.5281/zenodo.25901301) ([all versions](https://doi.org/10.5281/zenodo.25182194)).
+- **Architectural Review and Reproducibility Assessment, v1.2** — [10.5281/zenodo.25901346](https://doi.org/10.5281/zenodo.25901346) ([all versions](https://doi.org/10.5281/zenodo.25461149)).
+- **The Conductor and the Fault Lines, v1.1** — [10.5281/zenodo.25901357](https://doi.org/10.5281/zenodo.25901357) ([all versions](https://doi.org/10.5281/zenodo.25621516)) (security, QoS and industrial-control boundaries).
+
+Earlier DOI records: [10.5281/zenodo.25617431](https://doi.org/10.5281/zenodo.25617431) (research v1.2), [10.5281/zenodo.25182195](https://doi.org/10.5281/zenodo.25182195) (original research record), [10.5281/zenodo.25617446](https://doi.org/10.5281/zenodo.25617446) (review v1.1), [10.5281/zenodo.25461150](https://doi.org/10.5281/zenodo.25461150) (review v1.0) and [10.5281/zenodo.25621517](https://doi.org/10.5281/zenodo.25621517) (security v1.0). See the [full publication register](https://github.com/rakshas-oss/YuKKi-OS/blob/main/docs/RESEARCH_PUBLICATION.md).
+
+The addenda pin [Kovert source](https://github.com/rakshas-oss/Kovert/commit/a467f5360278b11402534d64e7d6d4e98d329c2f) as a provenance and physical-domain research blueprint, not a fabricated device, laboratory validation, or live integration.
 
 The architectural review is a separate companion report to the research program. The security note discusses the computing ecosystem and hardware trust at a high level. These author-prepared CC BY 4.0 publications provide context for Kovert; they do not publish or validate Kovert's proposed photonic, microcircuit, nanocircuit or atomtronic architectures. Preserve the earlier DOI records and their files independently of any future Kovert-specific manuscript.
 
